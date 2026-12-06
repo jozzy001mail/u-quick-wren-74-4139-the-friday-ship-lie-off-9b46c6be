@@ -33,6 +33,12 @@ if (!/\d{1,2}:\d{2}\s?(am|pm)/i.test(entry) || !/monday/i.test(entry)) {
   throw new Error("Entry must name the ship time and the Monday scapegoat.");
 }
 
+// The lie is a confession, not a report: it must be told in the
+// first-person plural by the people who shipped it.
+if (!/^we\s/i.test(entry)) {
+  throw new Error("Entry must be told by the shippers ('We ...').");
+}
+
 const outPath = process.env.OUTPUT_PATH ?? "/output/entry.txt";
 mkdirSync(dirname(outPath), { recursive: true });
 writeFileSync(outPath, entry, "utf8");
